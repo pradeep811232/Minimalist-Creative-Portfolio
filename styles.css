@@ -987,6 +987,130 @@ section {
     opacity: 0.6;
 }
 
+/* Mobile Touch Effects */
+.touch-ripple {
+    position: fixed;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+.touch-glow {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.2s ease;
+    opacity: 0;
+    filter: blur(2px);
+}
+
+.element-touch-ripple {
+    position: fixed;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.3) 70%, transparent 100%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9997;
+    transform: translate(-50%, -50%);
+    transition: all 0.4s ease;
+    opacity: 1;
+    filter: blur(1px);
+}
+
+/* Mobile-specific responsive adjustments */
+@media (max-width: 768px) {
+    /* Hide desktop cursor effects on mobile */
+    .cursor-glow,
+    .cursor-shadow,
+    .cursor-trail,
+    .cursor-aura {
+        display: none !important;
+    }
+    
+    /* Enhance touch targets for mobile */
+    .btn,
+    .nav-link,
+    .work-item,
+    .service-item {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Add touch feedback for interactive elements */
+    .btn:active,
+    .nav-link:active,
+    .work-item:active,
+    .service-item:active {
+        transform: scale(0.95);
+        transition: transform 0.1s ease;
+    }
+    
+    /* Ensure proper spacing for touch */
+    .nav-menu {
+        padding: 1rem 0;
+    }
+    
+    .nav-link {
+        padding: 0.75rem 1rem;
+        margin: 0.25rem 0;
+    }
+    
+    /* Mobile-optimized button sizing */
+    .hero-buttons .btn {
+        min-width: 140px;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+    }
+    
+    /* Touch-friendly work items */
+    .work-item {
+        padding: 1.5rem;
+        margin: 0.5rem 0;
+        cursor: pointer;
+    }
+    
+    /* Service items touch enhancement */
+    .service-item {
+        padding: 2rem;
+        margin: 0.5rem;
+        cursor: pointer;
+    }
+    
+    /* Form input touch optimization */
+    .form-input {
+        min-height: 50px;
+        font-size: 16px; /* Prevents zoom on iOS */
+        padding: 0.75rem 1rem;
+    }
+    
+    .form-textarea {
+        min-height: 120px;
+        font-size: 16px;
+        padding: 0.75rem 1rem;
+    }
+    
+    /* Submit button touch optimization */
+    .btn-primary {
+        min-height: 50px;
+        font-size: 1.1rem;
+        padding: 0.75rem 2rem;
+    }
+}
+
 /* Dark Theme Enhancements */
 .dark-theme {
     --primary-dark: #1a1a1a;
